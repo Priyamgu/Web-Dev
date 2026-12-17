@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HTML and CSS Quiz - Basic to Advanced</title>
+<style>
+:root{--bg:#0b1020;--card:#141b34;--line:#26305a;--text:#e8ecff;--muted:#9aa5d1;--accent:#6c8cff;--good:#2ecc8f;--bad:#ff5d7a;--warn:#ffb84d}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Segoe UI",system-ui,sans-serif;background:radial-gradient(1200px 600px at 20% -10%,#1b2a66 0%,transparent 60%),var(--bg);color:var(--text);min-height:100vh;display:flex;justify-content:center;padding:24px 16px}
+.wrap{width:100%;max-width:760px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px;box-shadow:0 10px 40px rgba(0,0,0,.35)}
+h1{font-size:1.9rem;margin-bottom:6px}
+h1 span{color:var(--accent)}
+p.sub{color:var(--muted);margin-bottom:20px;line-height:1.5}
+.levels{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:18px 0}
+.lv{background:#0f1530;border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center}
+.lv b{display:block;font-size:1.3rem}
+.lv small{color:var(--muted)}
+input[type=text]{width:100%;padding:13px 14px;border-radius:10px;border:1px solid var(--line);background:#0f1530;color:var(--text);font-size:1rem;margin-bottom:14px}
+input:focus{outline:2px solid var(--accent)}
+button{cursor:pointer;border:0;border-radius:10px;padding:13px 22px;font-size:1rem;font-weight:600;background:var(--accent);color:#fff;transition:.15s}
+button:hover{filter:brightness(1.12)}
+button:disabled{opacity:.4;cursor:not-allowed}
+button.ghost{background:transparent;border:1px solid var(--line);color:var(--text)}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;color:var(--muted);font-size:.9rem;gap:8px;flex-wrap:wrap}
+.badge{padding:4px 12px;border-radius:99px;font-weight:700;font-size:.78rem;letter-spacing:.04em}
+.b-Basic{background:#12382c;color:var(--good)}
+.b-Intermediate{background:#3d3012;color:var(--warn)}
+.b-Advanced{background:#3d1522;color:var(--bad)}
+.bar{height:8px;background:#0f1530;border-radius:99px;overflow:hidden;margin-bottom:22px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),#9b6cff);transition:width .3s}
+.q{font-size:1.2rem;line-height:1.5;margin-bottom:18px;font-weight:600}
+.opt{display:block;width:100%;text-align:left;background:#0f1530;border:1px solid var(--line);color:var(--text);margin-bottom:10px;padding:14px 16px;font-weight:500;font-family:Consolas,"Segoe UI",monospace}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt.right{background:#103a2c;border-color:var(--good)}
+.opt.wrong{background:#431a28;border-color:var(--bad)}
+.opt:disabled{opacity:1;cursor:default}
+.exp{margin:14px 0;padding:14px;border-radius:10px;background:#0f1530;border-left:4px solid var(--accent);color:var(--muted);line-height:1.5;display:none}
+.exp.show{display:block}
+.score{font-size:3.2rem;font-weight:800;text-align:center;margin:6px 0}
+.verdict{text-align:center;font-size:1.15rem;font-weight:700;margin-bottom:18px}
+.pass{color:var(--good)}.fail{color:var(--bad)}
+.break{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:20px}
+.review{margin-top:20px;max-height:340px;overflow:auto}
+.ri{border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:10px;background:#0f1530;font-size:.92rem;line-height:1.5}
+.ri .y{color:var(--bad)}.ri .c{color:var(--good)}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.hide{display:none}
+.credit{text-align:center;margin-top:18px;color:var(--muted);font-size:.85rem;letter-spacing:.02em}
+.credit b{color:var(--text)}
+.timer{font-weight:700;color:var(--text);background:#0f1530;border:1px solid var(--line);padding:4px 12px;border-radius:99px;font-variant-numeric:tabular-nums}
+.timer.low{color:var(--bad);border-color:var(--bad)}
+.btab{background:#0f1530;border:1px solid var(--line);color:var(--muted);padding:10px 12px;font-size:.9rem}
+.btab.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.lb{display:grid;grid-template-columns:48px 1fr auto;gap:10px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:#0f1530;margin-bottom:8px;align-items:center}
+.lb .rk{font-weight:800;color:var(--muted)}
+.lb.r1{border-color:#ffd24d}.lb.r1 .rk{color:#ffd24d}
+.lb.r2{border-color:#c9d2e8}.lb.r2 .rk{color:#c9d2e8}
+.lb.r3{border-color:#d98c5f}.lb.r3 .rk{color:#d98c5f}
+.lb.me{background:#1a2550}
+.lb .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lb .sc{font-weight:700}
+.mnc{margin-bottom:18px}
+.mnc-t{text-align:center;color:var(--muted);font-size:.85rem;margin-bottom:10px;letter-spacing:.05em}
+.mrow{overflow:hidden;margin-bottom:10px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.track{display:flex;width:max-content;animation:scrollL 38s linear infinite}
+.mrow.rev .track{animation-name:scrollR}
+.mrow:hover .track{animation-play-state:paused}
+.chip{margin-right:10px;padding:9px 18px;border:1px solid var(--line);border-radius:99px;background:#0f1530;font-weight:600;white-space:nowrap}
+@keyframes scrollL{to{transform:translateX(-50%)}}
+@keyframes scrollR{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+@media(prefers-reduced-motion:reduce){.track{animation:none}}
+.rules{color:var(--muted);font-size:.88rem;line-height:1.5;border-left:4px solid var(--warn);background:#0f1530;border-radius:10px;padding:12px;margin-bottom:14px}
+.overlay{position:fixed;inset:0;background:rgba(5,8,20,.94);display:flex;align-items:center;justify-content:center;padding:16px;z-index:10}
+.overlay .card{max-width:440px;text-align:center;border-color:var(--warn)}
+.overlay.hide{display:none}
+#quiz{-webkit-user-select:none;user-select:none}
+.tests{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:6px}
+.tab{background:#0f1530;border:1px solid var(--line);color:var(--muted)}
+.tab.active{background:var(--accent);border-color:var(--accent);color:#fff}
+@media(max-width:520px){.card{padding:20px}.levels,.break{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div id="mnc" class="mnc">
+  <p class="mnc-t">SKILLS THAT TOP COMPANIES HIRE FOR</p>
+  <div class="mrow"><div class="track" id="trackA"></div></div>
+  <div class="mrow rev"><div class="track" id="trackB"></div></div>
+</div>
+
+<div id="start" class="card">
+  <h1>Web Dev <span>Quiz</span></h1>
+  <p class="sub">Choose a test below. Tests progress in difficulty and are great for interview preparation. Pass mark is 60%.</p>
+  <div class="tests">
+    <button class="tab active" data-t="html">HTML</button>
+    <button class="tab" data-t="css">CSS</button>
+    <button class="tab" data-t="js">JavaScript</button>
+    <button class="tab" data-t="python">Python</button>
+    <button class="tab" data-t="sql">SQL</button>
+    <button class="tab" data-t="mongo">MongoDB</button>
+    <button class="tab" data-t="git">Git &amp; GitHub</button>
+    <button class="tab" data-t="fastapi">FastAPI</button>
+    <button class="tab" data-t="django">Django</button>
+  </div>
+  <p class="sub" id="info" style="margin-top:14px;margin-bottom:0"></p>
+  <div class="levels">
+    <div class="lv"><b id="nB">0</b><small>Basic</small></div>
+    <div class="lv"><b id="nI">0</b><small>Intermediate</small></div>
+    <div class="lv"><b id="nA">0</b><small>Advanced</small></div>
+  </div>
+  <p class="rules"><b>Test rules:</b> stay on this page. Switching tab, app or window gives a warning. After 2 warnings, the next switch ends the test and the attempt is not added to the leaderboard. Copy, paste and right-click are disabled.</p>
+  <input type="text" id="name" placeholder="Enter your name" maxlength="40">
+  <div class="row" style="justify-content:flex-start"><button id="startBtn">Start Quiz</button><button class="ghost" id="lbBtn">Leaderboard</button></div>
+</div>
+
+<div id="quiz" class="card hide">
+  <div class="top"><span id="who"></span><span class="badge" id="lvl"></span><span id="count"></span><span id="timer" class="timer"></span></div>
+  <div class="bar"><i id="prog"></i></div>
+  <div class="q" id="qtext"></div>
+  <div id="opts"></div>
+  <div class="exp" id="exp"></div>
+  <button id="nextBtn" disabled>Next</button>
+</div>
+
+<div id="result" class="card hide">
+  <h1 style="text-align:center">Result</h1>
+  <p class="sub" id="rname" style="text-align:center"></p>
+  <div class="score" id="rscore"></div>
+  <div class="verdict" id="rverdict"></div>
+  <div class="break" id="rbreak"></div>
+  <p class="sub" id="rprog" style="text-align:center"></p>
+  <div class="row"><button id="again">Try Again</button><button class="ghost" id="lbBtn2">Leaderboard</button><button class="ghost" id="revBtn">Review Mistakes</button><button class="ghost" id="changeBtn">Change Test</button></div>
+  <div class="review hide" id="review"></div>
+</div>
+
+<div id="board" class="card hide">
+  <h1>Leader<span>board</span></h1>
+  <p class="sub" id="bnote"></p>
+  <div class="tests" id="btabs"></div>
+  <div id="blist" style="margin-top:16px"></div>
+  <div class="row" style="margin-top:18px"><button class="ghost" id="bback">Back</button><button class="ghost" id="brefresh">Refresh</button></div>
+</div>
+
+<div id="warn" class="overlay hide" role="alertdialog" aria-modal="true" aria-labelledby="wtitle">
+  <div class="card">
+    <h1 id="wtitle"></h1>
+    <p class="sub" id="wtext"></p>
+    <button id="wbtn">Return to test</button>
+  </div>
+</div>
+
+<div class="credit">Created by <b>Priyam</b>. All rights reserved.</div>
+
+</div>
+
+<script>
+const HTML_D=[
+/* ---------- BASIC (20) ---------- */
+["Basic","What does HTML stand for?",["HyperText Markup Language","High Transfer Markup Language","Hyperlinks and Text Markup Language","Home Tool Markup Language"],"HTML is HyperText Markup Language. It structures the content of web pages."],
+["Basic","Which tag creates the largest heading?",["<h1>","<h6>","<head>","<heading>"],"<h1> is the top-level and largest heading. <h6> is the smallest."],
+["Basic","Which tag inserts a line break?",["<br>","<lb>","<break>","<hr>"],"<br> is a void element that breaks the line. <hr> draws a horizontal rule."],
+["Basic","Which tag creates a hyperlink?",["<a href=\"...\">","<link href=\"...\">","<url href=\"...\">","<href>"],"The anchor tag <a> with the href attribute creates a link."],
+["Basic","Which attribute gives the source of an image?",["src","href","link","path"],"<img src=\"photo.jpg\"> uses the src attribute."],
+["Basic","Which element is the root of an HTML page?",["<html>","<body>","<head>","<main>"],"<html> wraps the whole document. <head> and <body> are its children."],
+["Basic","Where does the text of the <title> tag appear?",["In the browser tab","Inside the page body as a heading","At the bottom of the page","In the footer"],"<title> sits inside <head> and shows in the browser tab and in search results."],
+["Basic","Which tag creates a numbered list?",["<ol>","<ul>","<li>","<dl>"],"<ol> is an ordered list. <ul> is a bulleted list and <li> is a list item."],
+["Basic","Which tag defines a paragraph?",["<p>","<para>","<pg>","<text>"],"<p> defines a paragraph of text."],
+["Basic","How do you write a comment in HTML?",["<!-- comment -->","// comment","/* comment */","# comment"],"HTML comments use <!-- and -->. They are not shown in the browser."],
+["Basic","Which tag shows text with strong importance (usually bold)?",["<strong>","<bold>","<big>","<heavy>"],"<strong> marks strong importance semantically. <b> is only visual bold."],
+["Basic","Which tag defines a table row?",["<tr>","<td>","<th>","<row>"],"<tr> is a table row. <td> is a data cell and <th> is a header cell."],
+["Basic","Which attribute is meant to be unique within a page?",["id","class","name","style"],"An id must be unique in a document. A class can be reused on many elements."],
+["Basic","Which tag defines an item in a list?",["<li>","<item>","<list>","<ls>"],"<li> is used inside <ul> or <ol>."],
+["Basic","Which tag draws a horizontal line?",["<hr>","<line>","<br>","<border>"],"<hr> creates a thematic break, shown as a horizontal line."],
+["Basic","Which element holds all the visible content of a page?",["<body>","<head>","<meta>","<title>"],"<body> contains everything the user sees. <head> holds metadata."],
+["Basic","Which input type hides the characters typed?",["type=\"password\"","type=\"hidden\"","type=\"secret\"","type=\"text\""],"type=\"password\" shows dots instead of characters. type=\"hidden\" is not shown at all."],
+["Basic","How do you open a link in a new tab?",["target=\"_blank\"","target=\"_new\"","open=\"tab\"","href=\"_blank\""],"Use target=\"_blank\" on the <a> tag, together with rel=\"noopener\"."],
+["Basic","Which of these is a void (self-closing) element?",["<img>","<p>","<div>","<span>"],"Void elements such as <img>, <br>, <hr> and <input> have no closing tag."],
+["Basic","What is the purpose of <!DOCTYPE html>?",["It tells the browser to use standards mode (HTML5)","It sets the page title","It links the CSS file","It loads JavaScript"],"The doctype is not a tag. It makes the browser render the page in standards mode, not quirks mode."],
+
+/* ---------- INTERMEDIATE (18) ---------- */
+["Intermediate","Which of these is an inline element by default?",["<span>","<div>","<p>","<section>"],"<span>, <a> and <strong> are inline. <div>, <p> and <section> are block-level."],
+["Intermediate","What is the main difference between id and class?",["id must be unique; class can be reused","class must be unique; id can be reused","They are exactly the same","id is only for forms"],"Use id for one unique element and class for groups of elements that share styling."],
+["Intermediate","What is the <th> tag used for?",["A table header cell","A table row","A table footer","A theme setting"],"<th> defines a header cell. It is bold and centered by default and helps accessibility."],
+["Intermediate","Which attribute makes a table cell span two columns?",["colspan=\"2\"","rowspan=\"2\"","span=\"2\"","merge=\"2\""],"colspan merges columns. rowspan merges rows."],
+["Intermediate","How do you connect a <label> to an input?",["Match the label's for to the input's id","Match the label's id to the input's name","Put the label after the input","Use label=\"input\""],"<label for=\"email\"> and <input id=\"email\"> link together so clicking the label focuses the input."],
+["Intermediate","How do you group radio buttons so only one can be selected?",["Give them the same name attribute","Give them the same id","Wrap them in <p>","Give them the same value"],"Radio buttons with the same name belong to one group."],
+["Intermediate","What does <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"> do?",["Makes the page responsive on mobile devices","Sets the page language","Blocks search engines","Adds a favicon"],"It tells mobile browsers to use the device width, which is essential for responsive design."],
+["Intermediate","Which element is meant for a group of navigation links?",["<nav>","<menu-bar>","<links>","<aside>"],"<nav> is a semantic element for main navigation links."],
+["Intermediate","What is <iframe> used for?",["Embedding another web page inside the page","Creating a frame around an image","Making a form","Adding a video player only"],"<iframe> embeds another HTML document, such as a map or a video."],
+["Intermediate","What is the difference between form method GET and POST?",["GET puts data in the URL; POST sends it in the request body","POST puts data in the URL; GET hides it","GET is only for files","There is no difference"],"GET is for fetching or searching and shows data in the URL. POST is for sending sensitive or large data."],
+["Intermediate","Which attribute stops a form from submitting with an empty field?",["required","validate","notempty","mandatory"],"required is built-in HTML5 validation."],
+["Intermediate","Which tags create a dropdown list?",["<select> with <option>","<dropdown> with <item>","<input type=\"list\">","<list> with <li>"],"<select> creates the dropdown and each <option> is a choice."],
+["Intermediate","Which HTML entity shows the copyright symbol?",["&copy;","&c;","&copyright;","&cp;"],"Entities such as &copy;, &lt; and &amp; display special characters."],
+["Intermediate","What are <figure> and <figcaption> used for?",["An image or diagram with a caption","A form with a heading","A table with a title","A list with a footer"],"<figure> wraps self-contained content and <figcaption> gives it a caption."],
+["Intermediate","What does <meta charset=\"UTF-8\"> do?",["Sets the character encoding of the page","Sets the page language","Sets the font","Sets the page width"],"UTF-8 lets the page show almost any language and symbol correctly."],
+["Intermediate","Which attribute shows a hint text inside an empty input?",["placeholder","hint","value","title"],"placeholder displays a light hint that disappears when the user types."],
+["Intermediate","Which input type opens a date picker?",["type=\"date\"","type=\"calendar\"","type=\"datetime-text\"","type=\"day\""],"HTML5 added input types such as date, email, number, range and color."],
+["Intermediate","Which attribute adds play/pause controls to <audio> or <video>?",["controls","buttons","player","show"],"Adding controls shows the browser's default media controls."],
+
+/* ---------- ADVANCED (12) ---------- */
+["Advanced","What is the difference between <script async> and <script defer>?",["Both load without blocking; async runs as soon as downloaded, defer runs after the HTML is parsed in order","async runs after parsing; defer runs immediately","They are the same","defer blocks HTML parsing; async does not load the file"],"async executes as soon as the file is ready (order not guaranteed). defer waits until parsing finishes and keeps script order."],
+["Advanced","What is the difference between localStorage and sessionStorage?",["localStorage stays until cleared; sessionStorage is cleared when the tab closes","sessionStorage stays forever; localStorage clears on tab close","Both are sent to the server with every request","Both are cleared on page refresh"],"Both store data in the browser. localStorage persists across sessions; sessionStorage lasts for one tab session."],
+["Advanced","What are data-* attributes used for?",["Storing custom data on an element for JavaScript or CSS","Connecting to a database","Setting the page encoding","Loading external data files"],"For example data-id=\"5\" can be read in JavaScript through element.dataset.id."],
+["Advanced","What is the <picture> element with <source> used for?",["Responsive images: different images for different screens or formats","Drawing on a canvas","Playing video","Making image galleries automatically"],"<picture> lets the browser choose the best image using media queries or formats such as WebP."],
+["Advanced","What is the purpose of ARIA attributes such as aria-label and role?",["Improve accessibility for screen readers","Improve page speed","Add animations","Protect against XSS"],"ARIA gives assistive technologies extra meaning when native semantic HTML is not enough."],
+["Advanced","What does loading=\"lazy\" do on an <img>?",["Delays loading the image until it is near the viewport","Loads the image slowly on purpose","Loads the image in black and white","Blocks the image from loading"],"Lazy loading saves bandwidth and improves initial page load."],
+["Advanced","Why add rel=\"noopener noreferrer\" to links with target=\"_blank\"?",["To stop the new page from accessing window.opener and to hide the referrer","To make the link load faster","To make it open in the same tab","To improve SEO ranking"],"It prevents reverse tabnabbing, where the opened page could control the original page."],
+["Advanced","What is the <template> element used for?",["Holding HTML that is not rendered until cloned with JavaScript","Creating page layouts automatically","Defining CSS themes","Loading remote pages"],"Content inside <template> is inert and hidden until JavaScript clones it into the page."],
+["Advanced","What do <details> and <summary> create?",["A collapsible section with no JavaScript","A modal popup","A tooltip","A table caption"],"<summary> is the visible heading and clicking it expands or collapses the rest of <details>."],
+["Advanced","What is the difference between <section> and <article>?",["<article> is self-contained and reusable on its own; <section> groups related content in a theme","<section> is for blog posts only; <article> is for navigation","They are identical","<article> cannot contain headings"],"Use <article> for a standalone piece such as a blog post or news item. Use <section> to group related parts of a page."],
+["Advanced","What is the main difference between <canvas> and <svg>?",["<canvas> draws raster pixels through JavaScript; <svg> is vector and part of the DOM","<svg> is raster; <canvas> is vector","<canvas> is only for videos","They are the same"],"SVG shapes stay sharp at any size and can be styled like elements. Canvas is faster for many pixels, such as games."],
+["Advanced","Which HTML5 API runs JavaScript in a background thread without freezing the page?",["Web Workers","Geolocation API","Drag and Drop API","History API"],"Web Workers run heavy scripts separately from the main thread, keeping the UI responsive."]
+];
+
+const CSS_D=[
+/* ---------- BASIC (20) ---------- */
+["Basic","What does CSS stand for?",["Cascading Style Sheets","Creative Style System","Computer Style Sheets","Colorful Style Sheets"],"CSS is Cascading Style Sheets. It controls the look and layout of HTML elements."],
+["Basic","Which property changes the text color?",["color","text-color","font-color","foreground"],"The color property sets the text color, for example color: red;"],
+["Basic","Which property sets the background color?",["background-color","bgcolor","color-background","background-style"],"background-color: blue; sets the background of an element."],
+["Basic","Which property changes the size of text?",["font-size","text-size","font-style","size"],"font-size: 16px; sets the text size."],
+["Basic","Which is the correct CSS syntax?",["p { color: red; }","p: color = red;","{ p; color: red }","p ( color: red )"],"A rule has a selector, then a block with property: value; pairs inside curly braces."],
+["Basic","Which selector targets the element with id=\"main\"?",["#main",".main","main","*main"],"# selects by id and . selects by class."],
+["Basic","Which selector targets all elements with class=\"box\"?",[".box","#box","box","*box"],"A dot before the name selects every element with that class."],
+["Basic","Which is NOT a way to add CSS to a page?",["Using the <meta> tag","Inline style attribute","Internal <style> tag","External .css file"],"The three ways are inline, internal and external. <meta> is not used for styling."],
+["Basic","Which property adds space outside an element's border?",["margin","padding","spacing","gap-outside"],"margin is outside the border. padding is inside the border."],
+["Basic","Which property adds space between the content and the border?",["padding","margin","border-spacing","indent"],"padding creates space inside the element, around its content."],
+["Basic","How do you make text bold in CSS?",["font-weight: bold;","text-style: bold;","font: bolder-text;","bold: true;"],"font-weight controls how thick the text is."],
+["Basic","Which property centers text horizontally?",["text-align: center;","align: center;","text-center: true;","font-align: middle;"],"text-align: center; centers inline content inside its container."],
+["Basic","How do you write a comment in CSS?",["/* comment */","// comment","<!-- comment -->","# comment"],"CSS comments use /* and */."],
+["Basic","Which property sets an element's border?",["border","outline-style only","edge","frame"],"Shorthand example: border: 1px solid black;"],
+["Basic","Which declaration hides an element but keeps its space?",["visibility: hidden;","display: none;","opacity: remove;","hidden: true;"],"visibility: hidden hides it but the space remains. display: none removes it from the layout."],
+["Basic","Which tag links an external stylesheet?",["<link rel=\"stylesheet\" href=\"style.css\">","<style src=\"style.css\">","<css href=\"style.css\">","<script href=\"style.css\">"],"The <link> tag goes inside <head>."],
+["Basic","Which property sets the font?",["font-family","font-type","text-font","typeface"],"Example: font-family: Arial, sans-serif;"],
+["Basic","How do you remove the underline from a link?",["text-decoration: none;","underline: none;","link-style: plain;","text-line: 0;"],"text-decoration: none; removes underlines."],
+["Basic","Which unit is relative to the parent element's font size?",["em","px","pt","cm"],"em is relative to the parent's font size. px is a fixed pixel unit."],
+["Basic","What is the default value of the position property?",["static","relative","absolute","fixed"],"Elements are static by default and follow normal document flow."],
+
+/* ---------- INTERMEDIATE (18) ---------- */
+["Intermediate","What does box-sizing: border-box do?",["Includes padding and border inside the element's width and height","Adds the border outside the width","Removes the border","Makes the box a circle"],"With border-box, width includes content, padding and border, which makes layouts easier to calculate."],
+["Intermediate","Which has the highest specificity?",["Inline style","ID selector","Class selector","Element selector"],"Order from strongest to weakest: inline, id, class/attribute/pseudo-class, element."],
+["Intermediate","What does display: inline-block do?",["Sits in a line like inline, but allows width and height like block","Hides the element","Makes it full width","Turns it into a table"],"inline-block elements flow in a line but accept width, height, margin and padding on all sides."],
+["Intermediate","An element with position: absolute is positioned relative to what?",["Its nearest positioned ancestor","Its parent always","The browser window always","Its previous sibling"],"It looks for the nearest ancestor with position other than static. If none, it uses the initial containing block."],
+["Intermediate","When does z-index work?",["On positioned elements (and flex/grid items)","Only on inline elements","Only on images","On every static element"],"z-index needs a position other than static, except for flex and grid items."],
+["Intermediate","What does the selector div p select?",["All <p> elements inside a <div> at any depth","Only direct child <p> of <div>","Every <div> and every <p>","The <p> right after a <div>"],"A space is the descendant combinator. It matches any nested <p>."],
+["Intermediate","What does the selector div > p select?",["Only <p> elements that are direct children of <div>","All <p> inside <div>","The <div> after a <p>","All <div> and <p>"],"> is the child combinator and matches only direct children."],
+["Intermediate","What does :hover do?",["Applies styles when the mouse is over the element","Applies styles when the element is clicked","Hides the element","Applies styles on page load"],":hover is a pseudo-class for mouse-over states."],
+["Intermediate","Which property is required for ::before to show anything?",["content","display","text","insert"],"::before and ::after only render when the content property is set, even content: \"\";"],
+["Intermediate","What is rem relative to?",["The font size of the root (html) element","The parent's font size","The viewport width","The element's own width"],"1rem equals the root font size, usually 16px."],
+["Intermediate","How do you turn an element into a flex container?",["display: flex;","flex: container;","position: flex;","layout: flex;"],"display: flex; makes children flex items."],
+["Intermediate","In flexbox, what does justify-content control?",["Alignment along the main axis","Alignment along the cross axis","The order of items","The wrapping of items"],"justify-content works on the main axis. align-items works on the cross axis."],
+["Intermediate","In flexbox, what does align-items control?",["Alignment along the cross axis","Alignment along the main axis","Item size","Item colors"],"In a row layout, the cross axis is vertical, so align-items centers items vertically."],
+["Intermediate","Which creates a three-equal-column grid?",["display: grid; grid-template-columns: repeat(3, 1fr);","display: grid; columns: 3;","display: columns; grid: 3;","grid: 3 equal;"],"repeat(3, 1fr) makes three columns that share the space equally."],
+["Intermediate","What are media queries used for?",["Applying styles based on screen size or device features","Playing audio and video","Loading images faster","Connecting to a database"],"Example: @media (max-width: 600px) { ... } for responsive design."],
+["Intermediate","What does overflow: hidden do?",["Clips content that goes outside the box","Adds a scrollbar always","Hides the entire element","Shrinks the content"],"Extra content outside the element's box is cut off and not shown."],
+["Intermediate","What does opacity: 0.5 affect?",["The whole element, including its children","Only the background","Only the text","Only the border"],"Opacity applies to the element and everything inside it. Use rgba() to make only a background transparent."],
+["Intermediate","What does the clear property do?",["Stops an element from sitting next to floated elements","Removes all styles","Clears the background","Deletes the element"],"clear: both; moves the element below any floated elements on its left and right."],
+
+/* ---------- ADVANCED (12) ---------- */
+["Advanced","How do you declare and use a CSS variable?",["--main: blue; then color: var(--main);","$main: blue; then color: $main;","var main = blue; then color: main;","@main: blue; then color: @main;"],"Custom properties start with -- and are read with var(). They follow the cascade and can be changed with JavaScript."],
+["Advanced","What does the calc() function do?",["Performs math with mixed units, such as calc(100% - 20px)","Counts the number of elements","Calculates the page load time","Converts colors"],"calc() allows addition, subtraction, multiplication and division with different units."],
+["Advanced","What is the difference between a pseudo-class and a pseudo-element?",["A pseudo-class targets a state (:hover); a pseudo-element targets a part of an element (::before)","They are the same thing","A pseudo-element targets a state; a pseudo-class targets a part","Pseudo-classes only work on links"],"Pseudo-classes use one colon and describe state. Pseudo-elements use two colons and style a specific part, like ::first-line."],
+["Advanced","What does position: sticky do?",["Acts like relative until a scroll threshold, then sticks like fixed","Always stays fixed to the viewport","Removes the element from the flow","Glues the element to its parent's top forever"],"A sticky element scrolls normally until it reaches its top/left/etc. offset, then stays in place within its container."],
+["Advanced","Which of these creates a new stacking context?",["A positioned element with a z-index value","display: inline","color: red","margin: auto"],"Stacking contexts are also created by opacity below 1, transform, filter and more. They limit how z-index compares across elements."],
+["Advanced","Which elements does :nth-child(2n) select?",["Every even child","Every odd child","Only the second child","The first two children"],"2n matches 2, 4, 6 and so on. Use 2n+1 or odd for odd children."],
+["Advanced","What is the difference between transition and animation?",["transition animates between two states on change; animation uses @keyframes with multiple steps","They are identical","transition needs JavaScript; animation does not","animation only works on colors"],"Transitions are triggered by a state change like :hover. Animations run on their own and can have many keyframes."],
+["Advanced","What does the fr unit mean in CSS Grid?",["A fraction of the available space","A fixed frame size","A font ratio","A fractional pixel"],"1fr 2fr splits the free space into three parts: one for the first column and two for the second."],
+["Advanced","What does a mobile-first approach mean in CSS?",["Write base styles for small screens, then add min-width media queries for larger screens","Write desktop styles first and shrink with max-width","Use only fixed pixel widths","Build a separate mobile website"],"Mobile-first starts simple and progressively enhances for bigger screens using @media (min-width: ...)."],
+["Advanced","What is margin collapsing?",["Vertical margins of adjacent block elements merge into the larger one","Margins turn into padding","Margins disappear on mobile","Horizontal margins add up"],"When two vertical margins touch, only the larger one is used, not the sum. Flex and grid items do not collapse."],
+["Advanced","What does !important do, and why avoid overusing it?",["It overrides normal specificity but makes styles hard to maintain","It makes the page load faster","It marks the rule as required by the browser","It makes the rule apply only once"],"!important beats normal specificity, so overuse leads to a fight of overrides that is hard to debug."],
+["Advanced","What does clamp(1rem, 2.5vw, 2rem) do?",["Gives a fluid value that scales with the viewport but stays between 1rem and 2rem","Always returns 2.5vw","Rounds the value to the nearest rem","Repeats the value three times"],"clamp(min, preferred, max) is widely used for fluid typography without media queries."]
+];
+
+const JS_D=[
+/* ---------- BASIC (8) ---------- */
+["Basic","Which keyword declares a block-scoped variable that can be reassigned?",["let","var","const","define"],"let is block-scoped and reassignable. const is block-scoped but cannot be reassigned. var is function-scoped."],
+["Basic","What does typeof null return?",["'object'","'null'","'undefined'","'number'"],"This is a well-known quirk in JavaScript: typeof null returns 'object'."],
+["Basic","Which operator compares both value and type?",["===","==","=","!="],"=== is strict equality. == converts types before comparing."],
+["Basic","What is the result of '5' + 3 in JavaScript?",["'53'","8","'8'","NaN"],"With a string, + does concatenation, so the number 3 becomes '3' and the result is '53'."],
+["Basic","Which array method adds an element to the end?",["push()","pop()","shift()","unshift()"],"push() adds to the end. unshift() adds to the start."],
+["Basic","Which function prints a message to the browser console?",["console.log()","print()","echo()","document.write()"],"console.log() writes to the developer console and is used for debugging."],
+["Basic","Which of these is NOT a JavaScript data type?",["float","number","boolean","undefined"],"JavaScript has a single number type. There is no separate float type."],
+["Basic","How do you select an element by its id?",["document.getElementById('x')","document.getId('x')","document.select('#x')","document.byId('x')"],"document.getElementById() returns the element with that id. querySelector('#x') also works."],
+
+/* ---------- INTERMEDIATE (8) ---------- */
+["Intermediate","What is a closure?",["A function that remembers variables from its outer scope","A function with no parameters","A way to close the browser window","A function that returns nothing"],"A closure keeps access to the variables of the scope where it was created, even after that scope has finished."],
+["Intermediate","How is an arrow function different from a normal function?",["It does not have its own this","It cannot return values","It always runs asynchronously","It cannot take parameters"],"Arrow functions take this from the surrounding scope, which makes them useful in callbacks."],
+["Intermediate","What does the map() method return?",["A new array with the callback result for each element","The original array changed in place","A single value","The first matching element"],"map() does not change the original array. It returns a new array of the same length."],
+["Intermediate","What does a Promise represent?",["The eventual success or failure of an asynchronous operation","A guaranteed synchronous result","A loop that never ends","A global variable"],"A Promise is pending, then either fulfilled with a value or rejected with an error."],
+["Intermediate","What does await do inside an async function?",["Pauses the function until the Promise settles","Blocks the whole browser","Cancels the Promise","Converts a function to synchronous code"],"await pauses only that async function. Other code keeps running."],
+["Intermediate","Which of these values is falsy?",["0","'0'","[]","{}"],"Falsy values are false, 0, '', null, undefined and NaN. The string '0', an empty array and an empty object are truthy."],
+["Intermediate","What does JSON.parse() do?",["Converts a JSON string into a JavaScript object","Converts an object into a JSON string","Sends JSON to a server","Validates HTML"],"JSON.stringify() does the opposite: object to string."],
+["Intermediate","What is event delegation?",["Attaching one listener to a parent to handle events from its children","Removing all event listeners","Running events in a background thread","Triggering events from code only"],"It uses event bubbling, so one listener on the parent can handle many child elements, even ones added later."],
+
+/* ---------- ADVANCED (4) ---------- */
+["Advanced","Which runs first: a resolved Promise callback or a setTimeout callback with 0 ms?",["The Promise callback","The setTimeout callback","They run at the same time","It is random"],"Promise callbacks go into the microtask queue, which is emptied before the next macrotask such as a timer callback."],
+["Advanced","What does console.log(a); var a = 5; print?",["undefined","5","ReferenceError","null"],"var declarations are hoisted and initialised as undefined. With let, the same code would throw a ReferenceError."],
+["Advanced","What is the difference between call(), apply() and bind()?",["call and apply run the function immediately; bind returns a new function with this fixed","bind runs immediately; call and apply return new functions","All three are identical","They only work on arrow functions"],"call takes arguments one by one, apply takes an array, and bind returns a new function to use later."],
+["Advanced","How does inheritance work in JavaScript objects?",["Through the prototype chain","Through copying all properties on creation","Only through classes that copy methods","It does not support inheritance"],"If a property is not found on an object, JavaScript looks at its prototype and continues up the chain. The class syntax is built on this."]
+];
+
+const PY_D=[
+/* ---------- BASIC (20) ---------- */
+["Basic","Which function prints output in Python?",["print()","echo()","console.log()","write()"],"print() sends text to the screen."],
+["Basic","Which of these data types is mutable?",["list","tuple","str","int"],"Lists can be changed after creation. Tuples, strings and integers cannot."],
+["Basic","What is the result of 7 // 2?",["3","3.5","4","2"],"// is floor division. It gives the whole-number part of the result."],
+["Basic","Which symbol starts a single-line comment?",["#","//","--","/*"],"Python comments start with #."],
+["Basic","Which of these creates a list?",["[1, 2, 3]","(1, 2, 3)","{1, 2, 3}","<1, 2, 3>"],"Square brackets create a list, parentheses a tuple and curly braces a set."],
+["Basic","What does len('hello') return?",["5","4","6","'hello'"],"len() returns the number of items or characters."],
+["Basic","Which keyword defines a function?",["def","function","func","define"],"Example: def greet(): ..."],
+["Basic","How does Python define a block of code?",["By indentation","By curly braces","By begin and end keywords","By semicolons"],"Consistent indentation is part of the Python syntax."],
+["Basic","What does range(3) produce?",["0, 1, 2","1, 2, 3","0, 1, 2, 3","3 only"],"range(n) starts at 0 and stops before n."],
+["Basic","Which of these data types is immutable?",["tuple","list","dict","set"],"A tuple cannot be changed after it is created."],
+["Basic","What does a dictionary store?",["Key-value pairs","Only numbers","Only ordered values by index","Only unique values"],"Example: {'name': 'Priya', 'age': 25}"],
+["Basic","How do you convert the string '10' to an integer?",["int('10')","str(10)","float('10')","number('10')"],"int() converts compatible values to an integer."],
+["Basic","Which operator is used for exponent (power)?",["**","^","//","%"],"2 ** 3 gives 8. The ^ symbol is bitwise XOR in Python."],
+["Basic","Which keyword is used for an additional condition after if?",["elif","else if","elseif","otherwise"],"Python uses elif."],
+["Basic","What does this print? for i in range(1, 4): print(i, end=' ')",["1 2 3","0 1 2 3","1 2 3 4","1 2"],"range(1, 4) gives 1, 2 and 3."],
+["Basic","Which method adds an item to the end of a list?",["append()","add()","insert_end()","push()"],"my_list.append(5) adds 5 at the end."],
+["Basic","What are the boolean values in Python?",["True and False","true and false","1 and 0 only","yes and no"],"They are written with a capital first letter."],
+["Basic","What does 'hello'.upper() return?",["'HELLO'","'Hello'","'hello'","Error"],"upper() returns a new string in capital letters."],
+["Basic","Which data type is {1, 2, 3}?",["set","list","dict","tuple"],"Curly braces with single values create a set. Empty {} is a dict."],
+["Basic","Which keyword exits a loop immediately?",["break","stop","exit","return loop"],"break ends the loop. continue skips to the next iteration."],
+
+/* ---------- INTERMEDIATE (18) ---------- */
+["Intermediate","What is the output of [x * x for x in range(4)]?",["[0, 1, 4, 9]","[1, 4, 9, 16]","[0, 1, 2, 3]","[0, 2, 4, 6]"],"This is a list comprehension: a short way to build a list."],
+["Intermediate","What does continue do in a loop?",["Skips the rest of the current iteration","Stops the loop","Restarts the program","Does nothing"],"The loop moves on to the next iteration."],
+["Intermediate","What does *args do in a function definition?",["Accepts any number of positional arguments as a tuple","Accepts keyword arguments as a dict","Makes arguments optional","Multiplies the arguments"],"def f(*args) lets you call f(1, 2, 3) and args becomes (1, 2, 3)."],
+["Intermediate","What does **kwargs do in a function definition?",["Accepts any number of keyword arguments as a dict","Accepts positional arguments as a tuple","Doubles all arguments","Raises an error if used"],"def f(**kwargs) lets you call f(a=1, b=2) and kwargs becomes {'a': 1, 'b': 2}."],
+["Intermediate","What is self in a class method?",["A reference to the current instance","A reference to the class itself","A reserved global variable","The parent class"],"self gives the method access to the instance's attributes and other methods."],
+["Intermediate","What is __init__ used for?",["It is the constructor that runs when an object is created","It deletes an object","It imports a module","It defines a static method"],"__init__ usually sets the starting values of an object's attributes."],
+["Intermediate","How do you make class Dog inherit from class Animal?",["class Dog(Animal):","class Dog extends Animal:","class Dog : Animal","class Dog inherits Animal:"],"The parent class goes inside the parentheses."],
+["Intermediate","What is a try/except block used for?",["Handling errors without crashing the program","Repeating code","Defining a function","Importing modules"],"Code in try runs normally. If an exception occurs, the matching except block runs."],
+["Intermediate","Which block always runs, whether or not an exception occurred?",["finally","else","except","always"],"finally is commonly used for cleanup, such as closing files."],
+["Intermediate","What is the benefit of with open('f.txt') as f:?",["The file is closed automatically","The file loads faster","The file becomes read-only forever","The file is encrypted"],"The with statement manages the resource and closes the file even if an error occurs."],
+["Intermediate","What is the difference between is and ==?",["is checks identity (same object); == checks equal values","is checks values; == checks identity","They are the same","is only works with numbers"],"Use == to compare values. Use is mainly for None checks, such as x is None."],
+["Intermediate","What happens with d['k'] versus d.get('k') when the key is missing?",["d['k'] raises KeyError; d.get('k') returns None","Both raise KeyError","Both return None","d['k'] returns None; d.get('k') raises KeyError"],"get() is a safe way to read a value, and it also accepts a default value."],
+["Intermediate","What does 'python'[1:4] return?",["'yth'","'pyt'","'ytho'","'pyth'"],"Slicing starts at index 1 and stops before index 4, so it gives y, t and h."],
+["Intermediate","What is a lambda in Python?",["A small anonymous function","A type of loop","A built-in module","A class decorator"],"Example: square = lambda x: x * x"],
+["Intermediate","What does set([1, 1, 2, 3, 3]) give?",["{1, 2, 3}","[1, 2, 3]","{1, 1, 2, 3, 3}","Error"],"A set keeps only unique values."],
+["Intermediate","What does a function return if it has no return statement?",["None","0","An empty string","An error"],"Python functions return None by default."],
+["Intermediate","What is the result of bool([])?",["False","True","None","Error"],"Empty containers, 0, None and empty strings are all falsy."],
+["Intermediate","Which module is used to generate random numbers?",["random","rand","numbers","math.random"],"import random, then random.randint(1, 10) for example."],
+
+/* ---------- ADVANCED (12) ---------- */
+["Advanced","What is a decorator?",["A function that wraps another function to add behaviour","A comment style","A type of loop","A way to define a class variable"],"Decorators use the @name syntax above a function, for example for logging, caching or authentication."],
+["Advanced","What does the yield keyword do?",["Turns a function into a generator that produces values one at a time","Stops the program","Returns all values at once","Imports a module"],"Generators are lazy, so they save memory on large sequences."],
+["Advanced","What is the problem with def f(x, a=[]):?",["The default list is created once and shared between calls","Python does not allow list defaults","The list is always empty","It raises a SyntaxError"],"Mutable default arguments persist across calls. Use None as default and create a new list inside the function."],
+["Advanced","What is the GIL in CPython?",["A lock that lets only one thread execute Python bytecode at a time","A tool for debugging","A garbage collector setting","A type of virtual environment"],"The Global Interpreter Lock limits CPU-bound threads. Use multiprocessing for true parallelism."],
+["Advanced","What is the difference between a shallow copy and a deep copy?",["A deep copy also copies nested objects; a shallow copy shares them","A shallow copy copies nested objects; a deep copy does not","They are identical","A deep copy only works for strings"],"copy.copy() makes a shallow copy. copy.deepcopy() makes a fully independent copy."],
+["Advanced","What is the difference between __str__ and __repr__?",["__str__ is for readable output; __repr__ is for an unambiguous developer view","__repr__ is for readable output; __str__ is for debugging","They are the same","__str__ is only used for numbers"],"print() uses __str__. The shell and debuggers use __repr__."],
+["Advanced","What is the difference between @staticmethod and @classmethod?",["A classmethod receives the class (cls); a staticmethod receives nothing automatically","A staticmethod receives the class; a classmethod receives self","They are identical","A classmethod cannot be called on the class"],"Use classmethod for alternative constructors and staticmethod for utility functions that do not need class or instance."],
+["Advanced","What is the MRO (Method Resolution Order)?",["The order in which Python searches classes for a method","The order of function arguments","The order of imports","The speed ranking of methods"],"It matters in multiple inheritance. You can view it with ClassName.__mro__."],
+["Advanced","Which methods make an object work with the with statement?",["__enter__ and __exit__","__open__ and __close__","__start__ and __end__","__init__ and __del__"],"These two methods define a context manager."],
+["Advanced","What is the difference between an iterable and an iterator?",["An iterator has __next__; an iterable can give you an iterator through __iter__","An iterable has __next__; an iterator has __iter__ only","They are identical","Only lists are iterators"],"Lists are iterables. iter(my_list) gives an iterator, and next() returns items one by one."],
+["Advanced","What is polymorphism?",["The same method name behaving differently in different classes","A class with many attributes","A function with many arguments","Inheriting from many classes"],"For example, speak() can print different sounds for Dog and Cat objects."],
+["Advanced","Why is checking membership in a set faster than in a list?",["A set uses hashing, giving average O(1) lookup","A set is always sorted","A set stores fewer items","A list is stored on disk"],"A list needs to scan items one by one, which is O(n)."]
+];
+
+const SQL_D=[
+/* ---------- BASIC (20) ---------- */
+["Basic","What does SQL stand for?",["Structured Query Language","Simple Query Language","Sequential Query Logic","Standard Question Language"],"SQL is used to work with relational databases."],
+["Basic","Which command retrieves data from a table?",["SELECT","GET","FETCH","READ"],"SELECT column FROM table;"],
+["Basic","Which statement adds a new row to a table?",["INSERT INTO","ADD ROW","APPEND","PUT INTO"],"INSERT INTO students (name, age) VALUES ('Ravi', 21);"],
+["Basic","Which statement changes existing data?",["UPDATE","MODIFY","CHANGE","ALTER ROW"],"UPDATE students SET age = 22 WHERE id = 1;"],
+["Basic","Which statement removes rows from a table?",["DELETE","REMOVE","DROP ROW","CLEAR"],"DELETE FROM students WHERE id = 1;"],
+["Basic","Which clause filters rows?",["WHERE","FILTER","HAVING ROWS","LIMIT"],"WHERE keeps only rows that match a condition."],
+["Basic","Which clause sorts the result?",["ORDER BY","SORT BY","GROUP BY","ARRANGE"],"ORDER BY age DESC sorts from highest to lowest."],
+["Basic","What does SELECT * do?",["Selects all columns","Selects only the first column","Selects all tables","Deletes everything"],"* means all columns."],
+["Basic","Which keyword removes duplicate values from the result?",["DISTINCT","UNIQUE ONLY","REMOVE","SINGLE"],"SELECT DISTINCT city FROM customers;"],
+["Basic","Which clause limits the number of rows returned in MySQL?",["LIMIT","TOP","ROWNUM","FETCH ROWS"],"LIMIT 5 returns at most five rows. SQL Server uses TOP."],
+["Basic","What is a primary key?",["A column that uniquely identifies each row and cannot be NULL","A column that can contain duplicates","A key used to lock the table","A password for the database"],"Each table can have only one primary key, though it may use more than one column."],
+["Basic","Which operator is used for pattern matching?",["LIKE","MATCH","SIMILAR","CONTAINS"],"WHERE name LIKE 'A%' finds names starting with A."],
+["Basic","Which function counts rows?",["COUNT(*)","TOTAL()","NUMBER()","ROWS()"],"COUNT(*) counts all rows, including those with NULLs."],
+["Basic","Which of these is an aggregate function?",["SUM()","UPPER()","NOW()","LEN()"],"Aggregate functions such as SUM, AVG, MIN, MAX and COUNT work on groups of rows."],
+["Basic","Which statement creates a new table?",["CREATE TABLE","MAKE TABLE","NEW TABLE","ADD TABLE"],"CREATE TABLE students (id INT, name VARCHAR(50));"],
+["Basic","Which statement adds a column to an existing table?",["ALTER TABLE ... ADD","UPDATE TABLE ... ADD","MODIFY TABLE ... INSERT","CHANGE TABLE ... NEW"],"ALTER TABLE students ADD email VARCHAR(100);"],
+["Basic","Which statement deletes a table completely, including its structure?",["DROP TABLE","DELETE TABLE","REMOVE TABLE","CLEAR TABLE"],"DROP TABLE removes the table and its data."],
+["Basic","How do you check for NULL values?",["IS NULL","= NULL","== NULL","EQUALS NULL"],"NULL is not equal to anything, so use IS NULL or IS NOT NULL."],
+["Basic","Which operator needs both conditions to be true?",["AND","OR","NOT","XOR"],"OR needs at least one condition to be true."],
+["Basic","Which operator selects values within a range, including both ends?",["BETWEEN","RANGE","WITHIN","INSIDE"],"WHERE age BETWEEN 18 AND 25"],
+
+/* ---------- INTERMEDIATE (18) ---------- */
+["Intermediate","What is the difference between WHERE and HAVING?",["WHERE filters rows before grouping; HAVING filters groups after grouping","HAVING filters rows; WHERE filters groups","They are identical","WHERE only works with numbers"],"HAVING is used with aggregate functions, for example HAVING COUNT(*) > 5."],
+["Intermediate","What does GROUP BY do?",["Groups rows with the same values so aggregates can be applied","Sorts rows","Joins two tables","Deletes duplicates permanently"],"SELECT city, COUNT(*) FROM customers GROUP BY city;"],
+["Intermediate","What does an INNER JOIN return?",["Only rows with matches in both tables","All rows from both tables","All rows from the left table","All rows from the right table"],"Rows without a match are left out."],
+["Intermediate","What does a LEFT JOIN return?",["All rows from the left table and matching rows from the right","Only matching rows","All rows from the right table","Only rows with no match"],"Unmatched right-side columns appear as NULL."],
+["Intermediate","What is a foreign key?",["A column that refers to the primary key of another table","A second primary key in the same table","A key that encrypts data","A key used only for sorting"],"It creates a relationship between two tables."],
+["Intermediate","What is the difference between DELETE and TRUNCATE?",["DELETE can use WHERE; TRUNCATE removes all rows quickly and cannot filter","TRUNCATE can use WHERE; DELETE cannot","TRUNCATE drops the table structure","They are identical"],"TRUNCATE keeps the table structure but removes every row."],
+["Intermediate","What is the difference between UNION and UNION ALL?",["UNION removes duplicates; UNION ALL keeps them","UNION ALL removes duplicates; UNION keeps them","UNION joins columns; UNION ALL joins rows","They are identical"],"UNION ALL is faster because it does not remove duplicates."],
+["Intermediate","What does the IN operator do?",["Matches any value in a list","Checks if a column is empty","Joins two tables","Sorts values"],"WHERE city IN ('Delhi', 'Noida', 'Agra')"],
+["Intermediate","What does AS do in SQL?",["Gives a column or table a temporary name (alias)","Adds a column","Creates a constraint","Sorts the result"],"SELECT name AS student_name FROM students;"],
+["Intermediate","Which clause is processed first in a SELECT query?",["FROM","SELECT","WHERE","ORDER BY"],"Logical order: FROM, WHERE, GROUP BY, HAVING, SELECT, ORDER BY."],
+["Intermediate","What is the difference between COUNT(column) and COUNT(*)?",["COUNT(column) ignores NULL values; COUNT(*) counts all rows","COUNT(*) ignores NULLs; COUNT(column) counts all rows","They are identical","COUNT(column) only works with numbers"],"If a column has NULLs, COUNT(column) can be smaller than COUNT(*)."],
+["Intermediate","Which constraint prevents duplicate values in a column?",["UNIQUE","DEFAULT","CHECK","INDEX"],"A table can have many UNIQUE columns but only one primary key."],
+["Intermediate","What is a subquery?",["A query inside another query","A backup of a query","A query that runs twice","A query with no WHERE clause"],"SELECT name FROM emp WHERE salary > (SELECT AVG(salary) FROM emp);"],
+["Intermediate","What does this return? SELECT MAX(salary) FROM emp WHERE salary < (SELECT MAX(salary) FROM emp);",["The second highest salary","The lowest salary","The average salary","The highest salary"],"The inner query finds the top salary, and the outer query finds the highest value below it."],
+["Intermediate","What is CASE used for?",["Conditional logic inside a query","Creating a table","Joining two tables","Changing letter case"],"CASE WHEN marks >= 40 THEN 'Pass' ELSE 'Fail' END"],
+["Intermediate","Which MySQL function returns the current date and time?",["NOW()","TODAY()","CURRENT()","DATE_NOW()"],"CURDATE() returns only the date."],
+["Intermediate","What does the DEFAULT constraint do?",["Gives a column a value when none is provided","Makes a column unique","Makes a column required","Links two tables"],"city VARCHAR(50) DEFAULT 'Delhi'"],
+["Intermediate","What does AUTO_INCREMENT do in MySQL?",["Automatically generates a new unique number for each row","Increases all values every day","Automatically backs up the table","Sorts the table"],"It is commonly used with a primary key id column."],
+
+/* ---------- ADVANCED (12) ---------- */
+["Advanced","What is the effect of an index?",["It speeds up reads but slows down writes and uses extra space","It speeds up both reads and writes","It deletes duplicate rows","It encrypts the column"],"The database must update the index each time data changes."],
+["Advanced","What is normalization?",["Organizing data to reduce redundancy and improve integrity","Making all values uppercase","Encrypting the database","Combining all tables into one"],"It splits data into related tables, following normal forms such as 1NF, 2NF and 3NF."],
+["Advanced","What does First Normal Form (1NF) require?",["Atomic values in each column and no repeating groups","No foreign keys","Only one table","No primary key"],"Each cell should hold a single value, not a list."],
+["Advanced","What does ROW_NUMBER() OVER (PARTITION BY dept ORDER BY salary DESC) do?",["Numbers rows within each department by salary, highest first","Sorts the whole table once","Counts departments","Deletes duplicate rows"],"It is a window function. Numbering restarts for each partition."],
+["Advanced","What is the difference between RANK() and DENSE_RANK()?",["RANK leaves gaps after ties; DENSE_RANK does not","DENSE_RANK leaves gaps after ties; RANK does not","They are identical","RANK ignores ties completely"],"For scores 100, 100, 90: RANK gives 1, 1, 3 and DENSE_RANK gives 1, 1, 2."],
+["Advanced","What does ACID stand for in databases?",["Atomicity, Consistency, Isolation, Durability","Accuracy, Control, Integrity, Data","Access, Commit, Index, Delete","Atomic, Complete, Indexed, Distributed"],"ACID properties make transactions reliable."],
+["Advanced","What do COMMIT and ROLLBACK do?",["COMMIT saves a transaction; ROLLBACK undoes it","ROLLBACK saves; COMMIT undoes","Both delete the table","Both create a backup"],"A transaction is a group of statements that succeed or fail together."],
+["Advanced","What is a CTE (Common Table Expression)?",["A temporary named result set defined with WITH","A permanent table","A type of index","A foreign key rule"],"WITH high_paid AS (SELECT * FROM emp WHERE salary > 50000) SELECT * FROM high_paid;"],
+["Advanced","What is a self join?",["Joining a table with itself","Joining a table with a view","Joining without a condition","A join that deletes duplicates"],"It is often used for hierarchies, for example employees and their managers in the same table."],
+["Advanced","What is a view?",["A virtual table based on a query","A copy of a table stored separately","A type of index","A backup file"],"A view stores the query, not the data."],
+["Advanced","What is a stored procedure?",["A saved set of SQL statements that can be executed by name","A table that stores procedures","A type of join","A backup method"],"It can accept parameters and be reused by many applications."],
+["Advanced","What is true about a clustered index?",["It decides the physical order of rows, and a table can have only one","A table can have many clustered indexes","It stores data in a separate file only","It slows down all reads"],"In many databases the primary key is the clustered index by default."]
+];
+
+const MONGO_D=[
+/* ---------- BASIC (8) ---------- */
+["Basic","What type of database is MongoDB?",["A NoSQL document database","A relational database","A graph-only database","A spreadsheet tool"],"MongoDB stores data as flexible JSON-like documents."],
+["Basic","In what format does MongoDB store data internally?",["BSON","XML","CSV","YAML"],"BSON is Binary JSON. It supports more data types than plain JSON."],
+["Basic","What is a MongoDB collection equivalent to in a relational database?",["A table","A row","A column","A database"],"A collection holds many documents."],
+["Basic","What is a MongoDB document equivalent to in a relational database?",["A row","A table","A schema","A column"],"A document is a set of field-value pairs."],
+["Basic","Which command inserts a single document?",["db.users.insertOne({name: 'Ravi'})","db.users.add({name: 'Ravi'})","db.users.push({name: 'Ravi'})","db.users.create({name: 'Ravi'})"],"insertOne() adds one document. insertMany() adds several."],
+["Basic","Which command returns all documents in a collection?",["db.users.find()","db.users.getAll()","db.users.select()","db.users.show()"],"find() with no filter returns everything."],
+["Basic","Which field is added automatically as the unique identifier?",["_id","id","uid","key"],"If you do not provide _id, MongoDB creates an ObjectId."],
+["Basic","Which command updates one matching document?",["updateOne()","changeOne()","modify()","setOne()"],"db.users.updateOne({name: 'Ravi'}, {$set: {age: 25}})"],
+
+/* ---------- INTERMEDIATE (8) ---------- */
+["Intermediate","What does the $set operator do?",["Updates specific fields without replacing the whole document","Creates a new collection","Deletes a field","Sorts the results"],"Without $set, an update document can replace the whole document in some operations."],
+["Intermediate","Which query finds users older than 25?",["db.users.find({age: {$gt: 25}})","db.users.find({age > 25})","db.users.find({age: 25+})","db.users.find({$older: 25})"],"$gt means greater than. Others include $gte, $lt, $lte and $ne."],
+["Intermediate","Which command deletes all documents matching a filter?",["deleteMany()","removeAll()","dropMany()","clear()"],"deleteOne() removes only the first match."],
+["Intermediate","How do you create an index on the email field?",["db.users.createIndex({email: 1})","db.users.index('email')","db.users.addIndex(email)","db.users.makeIndex({email})"],"1 means ascending and -1 means descending order."],
+["Intermediate","Which aggregation stage groups documents by a key?",["$group","$match","$project","$sort"],"$match filters, $group groups, $project selects fields and $sort orders."],
+["Intermediate","What does db.users.find({}, {name: 1, _id: 0}) do?",["Returns only the name field and hides _id","Returns only _id","Deletes the name field","Sorts by name"],"The second argument is the projection. 1 includes a field and 0 excludes it."],
+["Intermediate","Which operator matches documents that satisfy at least one condition?",["$or","$in only","$any","$either"],"db.users.find({$or: [{age: 20}, {city: 'Delhi'}]})"],
+["Intermediate","When is embedding documents a good design choice?",["When related data is usually read together","When data is huge and changes separately","When data must be shared by thousands of parents","Never"],"Embedding gives fast reads. Referencing is better for large or widely shared data."],
+
+/* ---------- ADVANCED (4) ---------- */
+["Advanced","What is sharding?",["Splitting data across multiple servers to scale horizontally","Making a backup copy","Encrypting a collection","Compressing documents"],"A shard key decides how documents are distributed."],
+["Advanced","What is a replica set?",["A group of MongoDB servers holding the same data for high availability","A group of collections","A set of indexes","A backup file format"],"If the primary fails, a secondary can be elected as the new primary."],
+["Advanced","What does $lookup do in an aggregation pipeline?",["Performs a left outer join with another collection","Searches text only","Creates an index","Sorts documents"],"It brings in matching documents from another collection."],
+["Advanced","Does MongoDB require a fixed schema for a collection?",["No, but optional schema validation can be added","Yes, always","Only for numeric fields","Only for the _id field"],"Documents in one collection can have different fields. Validation rules can be enabled when you need structure."]
+];
+
+const GIT_D=[
+/* ---------- BASIC (6) ---------- */
+["Basic","What is Git?",["A distributed version control system","A programming language","A web hosting service","A code editor"],"Git tracks changes in files and lets many people work on the same project."],
+["Basic","Which command creates a new Git repository?",["git init","git start","git create","git new"],"It creates a hidden .git folder in the project."],
+["Basic","Which command stages files for the next commit?",["git add","git stage-all","git push","git track"],"git add . stages all changes in the current folder."],
+["Basic","Which command saves staged changes as a commit?",["git commit -m 'message'","git save","git push -m 'message'","git store"],"A commit is a snapshot of the staged changes with a message."],
+["Basic","Which command shows the current state of the working directory?",["git status","git info","git check","git show-all"],"It lists staged, unstaged and untracked files."],
+["Basic","Which command copies a remote repository to your computer?",["git clone","git copy","git download","git pull-all"],"git clone <url>"],
+
+/* ---------- INTERMEDIATE (6) ---------- */
+["Intermediate","What does git pull do?",["Fetches changes from the remote and merges them","Only uploads your commits","Only creates a branch","Deletes remote files"],"git pull is git fetch followed by git merge."],
+["Intermediate","Which command creates and switches to a new branch?",["git checkout -b feature","git branch -switch feature","git new feature","git create feature"],"git switch -c feature does the same in newer versions."],
+["Intermediate","What is the difference between Git and GitHub?",["Git is the version control tool; GitHub is a platform that hosts Git repositories","Git is a website; GitHub is a command","They are the same","GitHub is a programming language"],"GitHub adds collaboration features such as pull requests and issues."],
+["Intermediate","What is a pull request?",["A request to merge changes from one branch into another, usually for review","A command to download code","A request to delete a repository","A way to rename a branch"],"Teammates can comment, review and approve before merging."],
+["Intermediate","What is a .gitignore file for?",["Telling Git which files or folders not to track","Storing passwords","Listing all commits","Deleting old branches"],"It is used for files like node_modules, logs or secret keys."],
+["Intermediate","When does a merge conflict happen?",["When two branches change the same lines differently","When a branch is too old","When the internet is slow","When a commit message is empty"],"Git asks you to resolve the conflict manually, then commit the result."],
+
+/* ---------- ADVANCED (3) ---------- */
+["Advanced","What is the difference between git merge and git rebase?",["Merge keeps history with a merge commit; rebase replays commits on top of another branch for a linear history","Rebase keeps a merge commit; merge rewrites history","They are identical","Rebase only works on GitHub"],"Avoid rebasing commits that are already shared with others."],
+["Advanced","What does git stash do?",["Temporarily saves uncommitted changes so you can switch tasks","Deletes uncommitted changes forever","Pushes changes to GitHub","Creates a new repository"],"Use git stash pop to bring the changes back."],
+["Advanced","Which command safely undoes a commit that was already pushed?",["git revert","git reset --hard","git delete","git clean"],"git revert creates a new commit that reverses the change, so shared history is not rewritten."]
+];
+
+const FASTAPI_D=[
+/* ---------- BASIC (10) ---------- */
+["Basic","What is FastAPI?",["A Python web framework for building APIs using type hints","A JavaScript frontend library","A relational database","A Python testing tool"],"FastAPI is built on Starlette (web layer) and Pydantic (data validation)."],
+["Basic","Which command runs the app object in main.py with auto-reload?",["uvicorn main:app --reload","python fastapi main","fastapi start app.main","uvicorn app:main --watch"],"main is the module and app is the FastAPI instance. --reload is for development only."],
+["Basic","Which URL shows the Swagger UI documentation by default?",["/docs","/swagger","/api","/help"],"FastAPI generates interactive docs at /docs and ReDoc at /redoc."],
+["Basic","How do you define a GET endpoint?",["@app.get(\"/items\")","@app.route(\"/items\", \"GET\")","@get.app(\"/items\")","app.fetch(\"/items\")"],"Each HTTP method has its own decorator, such as @app.get and @app.post."],
+["Basic","In @app.get(\"/users/{user_id}\"), what is user_id?",["A path parameter","A query parameter","A request body","A header"],"Names inside curly braces in the path are path parameters."],
+["Basic","A function parameter that is a simple type and not in the path is treated as what?",["A query parameter","A path parameter","A cookie","A response header"],"For example, skip: int = 0 is read from ?skip=10."],
+["Basic","Which library does FastAPI use for data validation?",["Pydantic","Marshmallow","Cerberus","NumPy"],"Request bodies are usually declared as classes that inherit from Pydantic's BaseModel."],
+["Basic","What happens if user_id: int receives the text 'abc'?",["A 422 validation error is returned","It is converted to 0","The server crashes","A 200 response with null"],"FastAPI validates types automatically and describes the error in the response."],
+["Basic","Which exception returns an HTTP error response to the client?",["HTTPException","ValueError","APIError","ResponseError"],"Example: raise HTTPException(status_code=404, detail=\"Not found\")"],
+["Basic","Which server interface is FastAPI built for?",["ASGI","WSGI","CGI","FTP"],"ASGI supports asynchronous code and WebSockets. Uvicorn is a common ASGI server."],
+
+/* ---------- INTERMEDIATE (10) ---------- */
+["Intermediate","What is Depends() used for?",["Dependency injection","Installing packages","Defining database tables","Scheduling tasks"],"Dependencies share logic such as database sessions, authentication and pagination."],
+["Intermediate","What does response_model do?",["Validates and filters the data sent in the response","Validates only the request body","Sets the URL of the endpoint","Caches the response"],"It helps avoid leaking fields such as passwords and also documents the output."],
+["Intermediate","How does FastAPI run a path function declared with plain def?",["In a thread pool, so it does not block the event loop","Directly on the event loop","In a new server process","It is not allowed"],"Use async def when you await non-blocking libraries. Use def for blocking libraries."],
+["Intermediate","What is APIRouter used for?",["Splitting endpoints into separate modules","Balancing traffic between servers","Connecting to a database","Encrypting requests"],"Routers are added to the app with app.include_router()."],
+["Intermediate","How do you set the default success status of a POST endpoint to 201?",["@app.post(\"/items\", status_code=201)","@app.post(\"/items\", code=201)","return status(201)","@app.status(201)"],"status.HTTP_201_CREATED can be used instead of the number."],
+["Intermediate","What are BackgroundTasks used for?",["Running small jobs after the response is sent","Running jobs before the request arrives","Replacing the web server","Running database migrations"],"Good for light work such as sending an email. Heavy jobs suit a task queue such as Celery."],
+["Intermediate","Why add CORSMiddleware?",["To allow browser requests from other origins that you permit","To compress images","To hash passwords","To validate request bodies"],"Browsers block cross-origin responses unless the server allows that origin."],
+["Intermediate","What is yield used for in a dependency?",["Running cleanup code, such as closing a database session","Returning several responses","Making the endpoint faster","Skipping validation"],"Code before yield sets up the resource and code after it cleans up."],
+["Intermediate","Which class is used to read a bearer token in the OAuth2 password flow?",["OAuth2PasswordBearer","TokenReader","BearerModel","JWTRouter"],"It extracts the token from the Authorization header. You still have to verify the token."],
+["Intermediate","Which tool is commonly used to test FastAPI endpoints?",["TestClient","BrowserStack only","print()","uvicorn --test"],"TestClient lets you call endpoints in pytest without starting a server."]
+];
+
+const DJANGO_D=[
+/* ---------- BASIC (10) ---------- */
+["Basic","What is Django?",["A high-level Python web framework","A JavaScript library","A database server","A Python code editor"],"Django includes an ORM, admin panel, authentication and more."],
+["Basic","Which architecture pattern does Django follow?",["MVT (Model-View-Template)","MVVM","Microkernel","Pipe and filter"],"The model handles data, the view handles logic and the template handles presentation."],
+["Basic","Which command creates a new Django project?",["django-admin startproject mysite","django-admin startapp mysite","python manage.py newproject mysite","pip startproject mysite"],"startproject creates the project. startapp creates an app inside it."],
+["Basic","Which command starts the development server?",["python manage.py runserver","python manage.py start","django-admin serve","python run.py server"],"The development server is not meant for production."],
+["Basic","Which file maps URLs to views?",["urls.py","views.py","models.py","settings.py"],"URL patterns are listed in urlpatterns using path()."],
+["Basic","Where do you register an installed app?",["INSTALLED_APPS in settings.py","urls.py","manage.py","admin.py"],"Django only loads models and templates from apps it knows about."],
+["Basic","Which command creates migration files from model changes?",["python manage.py makemigrations","python manage.py migrate","python manage.py dbcreate","python manage.py syncfiles"],"makemigrations writes the files. migrate applies them to the database."],
+["Basic","Which command creates an admin user?",["python manage.py createsuperuser","python manage.py createadmin","django-admin adduser","python manage.py newroot"],"A superuser can log in to the admin site."],
+["Basic","A Django model class usually maps to what?",["A database table","A URL","An HTML page","A CSS file"],"Each model attribute is usually a column in that table."],
+["Basic","Which syntax prints a variable in a Django template?",["{{ name }}","{% name %}","<% name %>","${name}"],"{{ }} outputs values. {% %} is for tags such as for and if."],
+
+/* ---------- INTERMEDIATE (10) ---------- */
+["Intermediate","What is the difference between get() and filter()?",["get() returns one object or raises an error; filter() returns a QuerySet","filter() returns one object; get() returns a list","They are identical","get() never raises errors"],"get() raises DoesNotExist or MultipleObjectsReturned."],
+["Intermediate","What does it mean that QuerySets are lazy?",["The database is queried only when the results are needed","Queries run slowly on purpose","Results are never cached","Queries run when the server starts"],"Iterating, len() or list() evaluates a QuerySet."],
+["Intermediate","What does select_related() do?",["Uses a SQL join to fetch ForeignKey and one-to-one objects in one query","Selects random rows","Deletes related rows","Creates a relationship"],"It helps avoid the N+1 query problem."],
+["Intermediate","Which method is meant for many-to-many and reverse relations?",["prefetch_related()","select_related()","values_list()","order_by()"],"prefetch_related() runs separate queries and joins the results in Python."],
+["Intermediate","What does on_delete=models.CASCADE do?",["Deletes dependent rows when the referenced object is deleted","Blocks the deletion","Sets the field to NULL","Archives the row"],"Other options include PROTECT and SET_NULL."],
+["Intermediate","Why is {% csrf_token %} used in a form?",["To protect against cross-site request forgery","To encrypt the whole form","To validate field types","To prevent SQL injection"],"Django checks the token on unsafe requests such as POST."],
+["Intermediate","What is middleware in Django?",["Hooks that process requests and responses globally","A type of database","A template filter","A model field"],"Authentication, sessions and security features use middleware."],
+["Intermediate","What is a ModelForm?",["A form built automatically from a model","A model that stores forms","An HTML-only form","A form of database backup"],"It reduces repeated code and can save the object with form.save()."],
+["Intermediate","Which decorator restricts a function-based view to logged-in users?",["@login_required","@authenticated","@private_view","@require_user"],"Class-based views use LoginRequiredMixin."],
+["Intermediate","What does collectstatic do?",["Gathers static files into STATIC_ROOT for deployment","Deletes unused images","Downloads CSS libraries","Compresses the database"],"A web server or a tool such as WhiteNoise then serves those files."]
+];
+
+const TESTS={
+  html:{name:"HTML",d:HTML_D,min:25},
+  css:{name:"CSS",d:CSS_D,min:25},
+  js:{name:"JavaScript",d:JS_D,min:10},
+  python:{name:"Python",d:PY_D,min:25},
+  sql:{name:"SQL",d:SQL_D,min:25},
+  mongo:{name:"MongoDB",d:MONGO_D,min:10},
+  git:{name:"Git & GitHub",d:GIT_D,min:10},
+  fastapi:{name:"FastAPI",d:FASTAPI_D,min:10},
+  django:{name:"Django",d:DJANGO_D,min:10}
+};
+let cur="html";
+const $=id=>document.getElementById(id);
+let Q=[],i=0,score=0,answered=false,wrongs=[],byLevel={},user="";
+
+function shuffle(a){a=a.slice();for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a}
+
+function init(){
+  Q=TESTS[cur].d.map(d=>({l:d[0],q:d[1],correct:d[2][0],o:shuffle(d[2]),e:d[3]}));
+  i=0;score=0;wrongs=[];byLevel={Basic:0,Intermediate:0,Advanced:0};timedOut=false;
+}
+
+function show(id){["start","quiz","result","board"].forEach(x=>$(x).classList.toggle("hide",x!==id));$("mnc").classList.toggle("hide",id!=="start")}
+
+function render(){
+  const q=Q[i];answered=false;
+  $("who").textContent=user+" - "+TESTS[cur].name+" Test";
+  $("lvl").textContent=q.l;$("lvl").className="badge b-"+q.l;
+  $("count").textContent="Question "+(i+1)+" / "+Q.length;
+  $("prog").style.width=(i/Q.length*100)+"%";
+  $("qtext").textContent=q.q;
+  $("exp").className="exp";$("exp").textContent="";
+  $("nextBtn").disabled=true;
+  $("nextBtn").textContent=i===Q.length-1?"Finish":"Next";
+  const box=$("opts");box.innerHTML="";
+  q.o.forEach(t=>{
+    const b=document.createElement("button");
+    b.className="opt";b.textContent=t;
+    b.onclick=()=>pick(b,t);
+    box.appendChild(b);
+  });
+}
+
+function pick(btn,t){
+  if(answered)return;answered=true;
+  const q=Q[i];
+  [...document.querySelectorAll(".opt")].forEach(b=>{
+    b.disabled=true;
+    if(b.textContent===q.correct)b.classList.add("right");
+  });
+  if(t===q.correct){score++;byLevel[q.l]++}
+  else{btn.classList.add("wrong");wrongs.push({q:q.q,you:t,ans:q.correct,e:q.e})}
+  $("exp").textContent=q.e;$("exp").classList.add("show");
+  $("nextBtn").disabled=false;
+}
+
+function finish(){
+  active=false;
+  $("warn").classList.add("hide");
+  stopTimer();
+  show("result");
+  if(cheated)$("rprog").textContent="This attempt was not added to the leaderboard.";
+  else saveAndProgress();
+  $("revBtn").classList.toggle("hide",cheated);
+  $("rname").textContent=user+" - "+TESTS[cur].name+" Test";
+  $("rscore").textContent=score+" / "+Q.length;
+  const PM=Math.ceil(Q.length*0.6);
+  const ok=!cheated&&score>=PM;
+  $("rverdict").textContent=cheated
+    ?"Test ended: you left the page "+strikes+" times."
+    :(timedOut?"Time is up. ":"")+(ok?"Passed - great work!":"Not passed yet - keep practicing!")+" (pass mark: "+PM+")";
+  $("rverdict").className="verdict "+(ok?"pass":"fail");
+  const tot={Basic:0,Intermediate:0,Advanced:0};
+  Q.forEach(x=>tot[x.l]++);
+  $("rbreak").innerHTML="";
+  Object.keys(tot).filter(k=>tot[k]).forEach(k=>{
+    const d=document.createElement("div");d.className="lv";
+    d.innerHTML="<b>"+byLevel[k]+" / "+tot[k]+"</b><small>"+k+"</small>";
+    $("rbreak").appendChild(d);
+  });
+  const r=$("review");r.innerHTML="";r.classList.add("hide");
+  if(!wrongs.length){r.innerHTML="<div class='ri'>Perfect score. Nothing to review!</div>"}
+  wrongs.forEach((w,n)=>{
+    const d=document.createElement("div");d.className="ri";
+    const a=document.createElement("div");a.textContent=(n+1)+". "+w.q;a.style.fontWeight="600";
+    const y=document.createElement("div");y.className="y";y.textContent="Your answer: "+w.you;
+    const c=document.createElement("div");c.className="c";c.textContent="Correct answer: "+w.ans;
+    const e=document.createElement("div");e.style.color="var(--muted)";e.textContent=w.e;
+    d.append(a,y,c,e);r.appendChild(d);
+  });
+}
+
+/* ---------- Leaderboard storage ----------
+   To share the leaderboard with everyone, paste your Firebase Realtime Database URL below,
+   for example: https://your-project-default-rtdb.firebaseio.com
+   Leave it empty to keep results only in this browser. */
+const FIREBASE_URL="https://web-dev-quiz-4eb69-default-rtdb.asia-southeast1.firebasedatabase.app";
+const LS_KEY="webdev_quiz_results";
+const TEST_KEYS=Object.keys(TESTS);
+let boardTab=null,prevScreen="start";
+
+function localLoad(){try{return JSON.parse(localStorage.getItem(LS_KEY)||"[]")}catch(e){return []}}
+function localSave(r){try{const a=localLoad();a.push(r);localStorage.setItem(LS_KEY,JSON.stringify(a))}catch(e){}}
+function dbUrl(){return FIREBASE_URL.replace(/\/$/,"")+"/quizResults.json"}
+async function saveResult(r){
+  if(FIREBASE_URL){
+    try{const res=await fetch(dbUrl(),{method:"POST",body:JSON.stringify(r)});if(res.ok)return}catch(e){}
+  }
+  localSave(r);
+}
+async function loadResults(){
+  if(FIREBASE_URL){
+    try{const res=await fetch(dbUrl());const o=await res.json();return o?Object.values(o):[]}catch(e){}
+  }
+  return localLoad();
+}
+const key=n=>String(n).trim().toLowerCase();
+function aggregate(results){
+  const users={};
+  results.forEach(r=>{
+    if(!r||!r.name||!TESTS[r.test])return;
+    const k=key(r.name);
+    const u=users[k]||(users[k]={name:r.name,best:{},last:0});
+    u.name=r.name;
+    const b=u.best[r.test];
+    if(!b||r.score>b.score||(r.score===b.score&&r.ts<b.ts))u.best[r.test]={score:r.score,total:r.total,ts:r.ts};
+    u.last=Math.max(u.last,r.ts||0);
+  });
+  return Object.values(users);
+}
+async function saveAndProgress(){
+  const p=$("rprog");
+  p.textContent="Saving your result...";
+  await saveResult({name:user,test:cur,score:score,total:Q.length,ts:Date.now()});
+  const users=aggregate(await loadResults());
+  const me=users.find(u=>key(u.name)===key(user));
+  const done=me?Object.keys(me.best).length:0;
+  p.textContent=done===TEST_KEYS.length
+    ?"You completed all "+TEST_KEYS.length+" technologies! You are now on the overall leaderboard."
+    :"Technologies completed: "+done+" / "+TEST_KEYS.length+". Complete all of them to enter the overall leaderboard.";
+}
+async function renderBoard(){
+  const list=$("blist");list.textContent="Loading...";
+  $("bnote").textContent=FIREBASE_URL
+    ?"Shared leaderboard: everyone who attempts the tests appears here."
+    :"Local mode: only attempts made in this browser are shown. Add a Firebase database URL in the file to share the leaderboard with everyone.";
+  const users=aggregate(await loadResults());
+  const full=users.filter(u=>TEST_KEYS.every(k=>u.best[k])).map(u=>({
+    name:u.name,
+    s:TEST_KEYS.reduce((a,k)=>a+u.best[k].score,0),
+    t:TEST_KEYS.reduce((a,k)=>a+u.best[k].total,0),
+    ts:u.last
+  })).sort((a,b)=>b.s-a.s||a.ts-b.ts);
+  if(!boardTab)boardTab=full.length?"overall":cur;
+  const tabs=$("btabs");tabs.innerHTML="";
+  ["overall"].concat(TEST_KEYS).forEach(k=>{
+    const b=document.createElement("button");
+    b.className="btab"+(k===boardTab?" active":"");
+    b.textContent=k==="overall"?"Overall":TESTS[k].name;
+    b.onclick=()=>{boardTab=k;renderBoard()};
+    tabs.appendChild(b);
+  });
+  let rows,cap;
+  if(boardTab==="overall"){
+    cap="Overall ranking: only people who completed all "+TEST_KEYS.length+" technologies, ranked by total score.";
+    rows=full.map(u=>({name:u.name,val:u.s+" / "+u.t}));
+  }else{
+    cap=TESTS[boardTab].name+" ranking: best score of each person.";
+    rows=users.filter(u=>u.best[boardTab]).map(u=>({name:u.name,s:u.best[boardTab].score,t:u.best[boardTab].total,ts:u.best[boardTab].ts}))
+      .sort((a,b)=>b.s-a.s||a.ts-b.ts).map(r=>({name:r.name,val:r.s+" / "+r.t}));
+  }
+  list.innerHTML="";
+  const c=document.createElement("p");c.className="sub";c.textContent=cap;list.appendChild(c);
+  if(!rows.length){
+    const e=document.createElement("div");e.className="ri";
+    e.textContent=boardTab==="overall"?"No one has completed all technologies yet. Per-technology rankings are available in the other tabs.":"No attempts yet for this test. Be the first!";
+    list.appendChild(e);return;
+  }
+  rows.slice(0,50).forEach((r,i)=>{
+    const d=document.createElement("div");
+    d.className="lb"+(i<3?" r"+(i+1):"")+(user&&key(r.name)===key(user)?" me":"");
+    const a=document.createElement("span");a.className="rk";a.textContent="#"+(i+1);
+    const n=document.createElement("span");n.className="nm";n.textContent=r.name;
+    const s=document.createElement("span");s.className="sc";s.textContent=r.val;
+    d.append(a,n,s);list.appendChild(d);
+  });
+}
+function openBoard(from){prevScreen=from;boardTab=null;show("board");renderBoard()}
+
+const COMPANIES=["Google","Microsoft","Adobe","American Express","Amazon","Apple","IBM","Oracle","Accenture","Infosys","TCS","Wipro","Deloitte","Capgemini"];
+function fillTrack(id,names){
+  const t=$(id);
+  for(let r=0;r<2;r++){names.forEach(n=>{const c=document.createElement("span");c.className="chip";c.textContent=n;t.appendChild(c)})}
+}
+fillTrack("trackA",COMPANIES.slice(0,7));
+fillTrack("trackB",COMPANIES.slice(7));
+
+/* ---------- Timer ---------- */
+let timedOut=false,tInt=null,tLeft=0;
+const fmt=s=>String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");
+function stopTimer(){if(tInt){clearInterval(tInt);tInt=null}}
+function startTimer(){
+  stopTimer();
+  tLeft=TESTS[cur].min*60;
+  const el=$("timer");
+  el.classList.remove("low");
+  el.textContent="Time left "+fmt(tLeft);
+  const end=Date.now()+tLeft*1000;
+  tInt=setInterval(()=>{
+    tLeft=Math.round((end-Date.now())/1000);
+    el.textContent="Time left "+fmt(Math.max(tLeft,0));
+    el.classList.toggle("low",tLeft<=60);
+    if(tLeft<=0){stopTimer();timeUp()}
+  },1000);
+}
+function timeUp(){
+  timedOut=true;
+  for(let k=answered?i+1:i;k<Q.length;k++){
+    wrongs.push({q:Q[k].q,you:"Not answered",ans:Q[k].correct,e:Q[k].e});
+  }
+  $("prog").style.width="100%";
+  finish();
+}
+
+/* ---------- Anti-cheat ---------- */
+const MAX_WARNINGS=2;
+let active=false,away=false,strikes=0,cheated=false;
+function beginTest(){
+  init();strikes=0;cheated=false;away=false;active=true;
+  $("warn").classList.add("hide");
+  show("quiz");render();startTimer();
+}
+function leftPage(){
+  if(!active||away)return;   /* one departure can fire both blur and visibilitychange */
+  away=true;strikes++;
+  if(strikes>MAX_WARNINGS){cheated=true;finish();return}
+  const left=MAX_WARNINGS-strikes;
+  $("wtitle").textContent="Warning "+strikes+" of "+MAX_WARNINGS;
+  $("wtext").textContent="You left the test page. "+(left?"You have "+left+" warning left.":"If you leave once more, the test will end.")+" The timer is still running.";
+  $("warn").classList.remove("hide");
+  $("wbtn").focus();
+}
+function cameBack(){if(document.visibilityState==="visible")away=false}
+document.addEventListener("visibilitychange",()=>{document.visibilityState==="hidden"?leftPage():cameBack()});
+window.addEventListener("blur",leftPage);
+window.addEventListener("focus",cameBack);
+document.addEventListener("pointerdown",cameBack);
+$("wbtn").onclick=()=>{away=false;$("warn").classList.add("hide")};
+["copy","cut","paste","contextmenu","dragstart"].forEach(t=>document.addEventListener(t,e=>{if(active)e.preventDefault()}));
+window.addEventListener("beforeunload",e=>{if(active){e.preventDefault();e.returnValue=""}});
+
+function updateStart(){
+  const d=TESTS[cur].d,n=d.length,pm=Math.ceil(n*0.6);
+  const c=l=>d.filter(x=>x[0]===l).length;
+  $("nB").textContent=c("Basic");$("nI").textContent=c("Intermediate");$("nA").textContent=c("Advanced");
+  $("info").textContent=TESTS[cur].name+" test: "+n+" questions. Time limit: "+TESTS[cur].min+" minutes. Pass mark: "+pm+" out of "+n+".";
+  ["nB","nI","nA"].forEach(id=>$(id).parentElement.classList.toggle("hide",$(id).textContent==="0"));
+  document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x.dataset.t===cur));
+}
+document.querySelectorAll(".tab").forEach(b=>{
+  b.onclick=()=>{cur=b.dataset.t;updateStart()};
+});
+updateStart();
+$("changeBtn").onclick=()=>show("start");
+$("lbBtn").onclick=()=>openBoard("start");
+$("lbBtn2").onclick=()=>openBoard("result");
+$("bback").onclick=()=>show(prevScreen);
+$("brefresh").onclick=renderBoard;
+$("startBtn").onclick=()=>{
+  const n=$("name").value.trim();
+  if(!n){$("name").focus();return}
+  user=n;beginTest();
+};
+$("name").addEventListener("keydown",e=>{if(e.key==="Enter")$("startBtn").click()});
+$("nextBtn").onclick=()=>{
+  if(i<Q.length-1){i++;render()}else{$("prog").style.width="100%";finish()}
+};
+$("again").onclick=beginTest;
+$("revBtn").onclick=()=>$("review").classList.toggle("hide");
+</script>
+</body>
+</html>
